@@ -1,0 +1,77 @@
+group 'com.example.opengl_plg'
+version '1.0'
+
+def stMobileAar = file('libs/STMobileJNI-v9.9.0-release.aar')
+def stMobileAarExtractDir = "${buildDir}/intermediates/stmobilejni"
+
+buildscript {
+    repositories {
+        google()
+        jcenter()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.2.1'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+apply plugin: 'com.android.library'
+
+tasks.register('extractStMobileAar', Copy) {
+    from(zipTree(stMobileAar))
+    into(stMobileAarExtractDir)
+}
+
+android {
+    ndkVersion "27.1.12297006"
+    compileSdkVersion 34
+
+    namespace 'com.example.st_mobile_flutter_plugin'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        minSdkVersion 23
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += ["${stMobileAarExtractDir}/assets"]
+            jniLibs.srcDirs += ["${stMobileAarExtractDir}/jni"]
+            java {
+                include 'com/example/st_mobile_flutter_plugin/STMobileFlutterPlugin.java'
+                include 'com/example/st_mobile_flutter_plugin/STMobileEffectsBridge.java'
+                include 'com/example/st_mobile_flutter_plugin/TextureProcessResult.java'
+                include 'com/example/st_mobile_flutter_plugin/TextureBlackClearer.java'
+                include 'com/example/st_mobile_flutter_plugin/DeviceOrientationProvider.java'
+                include 'com/example/st_mobile_flutter_plugin/STXmagicProcesserFactory.java'
+            }
+        }
+    }
+
+}
+
+tasks.named('preBuild').configure {
+    dependsOn(tasks.named('extractStMobileAar'))
+}
+
+dependencies {
+    implementation files("${stMobileAarExtractDir}/classes.jar")
+    implementation 'com.blankj:utilcodex:1.31.0'
+    implementation 'com.tencent.liteav:custom-video-processor:latest.release'
+    implementation 'androidx.annotation:annotation-jvm:1.9.1'
+}

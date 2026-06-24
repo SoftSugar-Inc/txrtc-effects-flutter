@@ -1,0 +1,100 @@
+PODS:
+  - Flutter (1.0.0)
+  - fluttertoast (0.0.2):
+    - Flutter
+  - image_picker_ios (0.0.1):
+    - Flutter
+  - live_flutter_plugin (1.0.0):
+    - Flutter
+    - TXCustomBeautyProcesserPlugin
+    - TXLiteAVSDK_Professional (= 11.4.14445)
+  - orientation (0.0.1):
+    - Flutter
+  - package_info_plus (0.4.5):
+    - Flutter
+  - permission_handler_apple (9.4.8):
+    - Flutter
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - st_mobile_flutter_plugin (0.0.1):
+    - Flutter
+    - TXCustomBeautyProcesserPlugin (= 1.0.2)
+  - tencent_effect_flutter (0.0.1):
+    - Flutter
+    - TencentEffect_S1-07 (= 3.9.0.3)
+    - TXCustomBeautyProcesserPlugin (= 1.0.2)
+  - tencent_trtc_cloud (10.7):
+    - Flutter
+    - TXCustomBeautyProcesserPlugin (= 1.0.2)
+    - TXLiteAVSDK_Professional (~> 11.4.14445)
+  - TencentEffect_S1-07 (3.9.0.3):
+    - TencentEffect_S1-07/Default (= 3.9.0.3)
+  - TencentEffect_S1-07/Default (3.9.0.3)
+  - TXCustomBeautyProcesserPlugin (1.0.2)
+  - TXLiteAVSDK_Professional (11.4.14445):
+    - TXLiteAVSDK_Professional/Professional (= 11.4.14445)
+  - TXLiteAVSDK_Professional/Professional (11.4.14445)
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - fluttertoast (from `.symlinks/plugins/fluttertoast/ios`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
+  - live_flutter_plugin (from `.symlinks/plugins/live_flutter_plugin/ios`)
+  - orientation (from `.symlinks/plugins/orientation/ios`)
+  - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
+  - st_mobile_flutter_plugin (from `.symlinks/plugins/st_mobile_flutter_plugin/ios`)
+  - tencent_effect_flutter (from `.symlinks/plugins/tencent_effect_flutter/ios`)
+  - tencent_trtc_cloud (from `.symlinks/plugins/tencent_trtc_cloud/ios`)
+
+SPEC REPOS:
+  trunk:
+    - TencentEffect_S1-07
+    - TXCustomBeautyProcesserPlugin
+    - TXLiteAVSDK_Professional
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  fluttertoast:
+    :path: ".symlinks/plugins/fluttertoast/ios"
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
+  live_flutter_plugin:
+    :path: ".symlinks/plugins/live_flutter_plugin/ios"
+  orientation:
+    :path: ".symlinks/plugins/orientation/ios"
+  package_info_plus:
+    :path: ".symlinks/plugins/package_info_plus/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+  shared_preferences_foundation:
+    :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
+  st_mobile_flutter_plugin:
+    :path: ".symlinks/plugins/st_mobile_flutter_plugin/ios"
+  tencent_effect_flutter:
+    :path: ".symlinks/plugins/tencent_effect_flutter/ios"
+  tencent_trtc_cloud:
+    :path: ".symlinks/plugins/tencent_trtc_cloud/ios"
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  fluttertoast: 2c67e14dce98bbdb200df9e1acf610d7a6264ea1
+  image_picker_ios: e0ece4aa2a75771a7de3fa735d26d90817041326
+  live_flutter_plugin: 12e217bdb56e8946a6f53dadba93f1d50282c2a0
+  orientation: 7999567869f76de8a374c52a6a9d280f9fc940b3
+  package_info_plus: ae4a63389b62b5be8544b36bfc5b069617938813
+  permission_handler_apple: 92d754bbaa7361d436db2d6c3c1c2a0fdcec462e
+  shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
+  st_mobile_flutter_plugin: 6e89ce07f4cad6057a9ca638866f6b27df353090
+  tencent_effect_flutter: d8682ddfec08d44cde403862234c532b668a3276
+  tencent_trtc_cloud: 5355e28fc23b002681f49a09f82eea254b1d16db
+  TencentEffect_S1-07: f9e2aad7a916059a958e91f3aa7eb0776c5e7fac
+  TXCustomBeautyProcesserPlugin: 099393b941cb40eda12b3a80bf6c0319957b1cfd
+  TXLiteAVSDK_Professional: 0c3b51b758f5ae91f6f13a502b6c5f1b8e6e819c
+
+PODFILE CHECKSUM: b7d930b8c30f386e813895df51d237339dfd9004
+
+COCOAPODS: 1.16.2

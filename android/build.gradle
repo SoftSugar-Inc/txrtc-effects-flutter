@@ -1,0 +1,57 @@
+buildscript {
+    ext.kotlin_version = '2.2.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.11.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+subprojects {
+    plugins.withId('com.android.library') {
+        if (project.android.namespace == null) {
+            def manifestFile = project.file('src/main/AndroidManifest.xml')
+            if (manifestFile.exists()) {
+                def manifest = new XmlSlurper(false, false).parse(manifestFile)
+                def manifestPackage = manifest.@package.text()
+                if (manifestPackage) {
+                    project.android.namespace = manifestPackage
+                }
+            }
+        }
+    }
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            def targetCompatibility = project.android.compileOptions.targetCompatibility
+            if (targetCompatibility == JavaVersion.VERSION_17) {
+                jvmTarget = '17'
+            } else if (targetCompatibility == JavaVersion.VERSION_11) {
+                jvmTarget = '11'
+            } else {
+                jvmTarget = '1.8'
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
